@@ -1,0 +1,5 @@
+.venv/
+runs/
+graphify-out/
+__pycache__/
+hardware/

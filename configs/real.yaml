@@ -1,0 +1,17 @@
+# Real-robot preset (docs/real-robot-runsheet.md). Check each CHECK value and set the search pose before the first calibration.
+board:
+  square_m: 0.020     # CHECK: hardware/charuco-board PDF (6x6, 20 mm squares) printed at 100 %; its 100 mm scale bar must read 100 mm
+  marker_m: 0.015     # 0.75 x square_m (the PDF's 15 mm markers)
+drift:
+  tag_size_m: 0.06    # CHECK: the drift tag PDF printed at 100 % (60 mm black square)
+motion:
+  envelope: 1.2       # decided 4 Nov: anywhere above the table (sweep.outside_table bounds the reach)
+  lin_tol: 0.003      # live, 4 Nov: the JTC (goal tolerance 0) holds the arm 1.05-1.26 mrad short of a plan's end; captures use the measured flange pose
+  tool_radius: 0.09   # from the STEP model: the board plate corners reach 0.084 m from the flange axis; the Hand-E (75 mm diameter) is inside
+solve:
+  accept_rms_px: 1.5  # decided 4 Nov: the 4 Nov views fit to 1.1 px, the rest is robot kinematic error. A run above this is saved with accepted: false and not published
+search:
+  # view2 of 4 Nov: board ~1 m from the camera at the table edge, arm above the table, gripper well clear of it.
+  # Used only when the board is not seen from the start pose.
+  poses_deg:
+  - [-56.4, -44.09, -4.46, 90.71, -66.47, 72.44, 42.99]
